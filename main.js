@@ -1,3 +1,33 @@
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Check for saved theme
+const currentTheme = localStorage.getItem('theme');
+if (currentTheme) {
+    body.classList.add(currentTheme);
+    updateToggleIcon();
+}
+
+themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    
+    let theme = 'light-mode';
+    if (body.classList.contains('dark-mode')) {
+        theme = 'dark-mode';
+    }
+    
+    localStorage.setItem('theme', theme);
+    updateToggleIcon();
+});
+
+function updateToggleIcon() {
+    if (body.classList.contains('dark-mode')) {
+        themeToggle.textContent = '☀️';
+    } else {
+        themeToggle.textContent = '🌙';
+    }
+}
+
 document.getElementById('generate-btn').addEventListener('click', () => {
     const numbers = [];
     while (numbers.length < 6) {
